@@ -2,7 +2,7 @@
 window.onload = updateCertificate;
 
 function updateCertificate() {
-    // মেইন সার্টিফিকেটের ভ্যালু আপডেট
+    // টেক্সট ফিল্ড ম্যাপিং
     const fields = {
         'officeName': 'disp-officeName',
         'upazilaDistrict': 'disp-upazilaDistrict',
@@ -19,9 +19,12 @@ function updateCertificate() {
         'fatherBn': 'disp-fatherBn',
         'fatherEn': 'disp-fatherEn',
         'birthPlace': 'disp-birthPlace',
-        'address': 'disp-address'
+        'birthPlaceEn': 'disp-birthPlaceEn',
+        'address': 'disp-address',
+        'addressEn': 'disp-addressEn'
     };
 
+    // লুপ চালিয়ে ভ্যালু বসানো
     for (const [inputId, displayId] of Object.entries(fields)) {
         const inputVal = document.getElementById(inputId).value;
         const displayEl = document.getElementById(displayId);
@@ -31,10 +34,6 @@ function updateCertificate() {
             displayEl.innerText = "N/A";
         }
     }
-
-    // ইংরেজি এড্রেস এবং জন্মস্থান আপডেট
-    document.getElementById('disp-birthPlaceEn').innerText = document.getElementById('birthPlace').value || "Dinajpur, Bangladesh";
-    document.getElementById('disp-addressEn').innerText = document.getElementById('address').value || "Village: Duhashuha...";
 
     // বারকোড আপডেট লজিক
     const regNo = document.getElementById('regNumber').value.trim();
@@ -46,24 +45,27 @@ function updateCertificate() {
         barcodeImg.src = `https://barcode.tec-it.com/barcode.ashx?data=BDRIS&code=Code128&translate-esc=on`;
     }
 
-    // লাইভ ডাটা ডিসপ্লে আপডেট
+    // লাইভ ডাটা ডিসপ্লে (নিচের দিকে) আপডেট
     document.getElementById('live-name').innerText = document.getElementById('nameBn').value || document.getElementById('nameEn').value || "N/A";
     document.getElementById('live-father').innerText = document.getElementById('fatherBn').value || document.getElementById('fatherEn').value || "N/A";
     document.getElementById('live-mother').innerText = document.getElementById('motherBn').value || document.getElementById('motherEn').value || "N/A";
     document.getElementById('live-reg').innerText = regNo || "N/A";
 }
 
+// ডাউনলোড ফাংশন
 function downloadCertificate() {
     const certElement = document.getElementById('certificate');
     const btn = document.querySelector('.btn');
     btn.innerText = "ডাউনলোড হচ্ছে...";
     btn.disabled = true;
 
-    // A4 সাইজ এবং এইচডি কোয়ালিটির জন্য html2canvas
+    // স্ক্রিনশট নেওয়ার সময় যাতে লোগো ও লেখা ঠিকভাবে আসে
     html2canvas(certElement, {
         scale: 2, 
         useCORS: true,
-        backgroundColor: "#ffffff"
+        backgroundColor: "#ffffff",
+        scrollX: 0,
+        scrollY: 0
     }).then(canvas => {
         const link = document.createElement('a');
         link.download = `Birth_Certificate_${document.getElementById('regNumber').value || 'New'}.png`;
