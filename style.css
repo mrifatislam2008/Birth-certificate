@@ -1,0 +1,153 @@
+/* style.css */
+body {
+    font-family: 'Hind Siliguri', 'Roboto', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- ফর্ম সেকশন --- */
+.form-container {
+    width: 100%;
+    max-width: 950px;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+.form-container h2 { text-align: center; margin-bottom: 20px; color: #333; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+.form-group { display: flex; flex-direction: column; }
+.form-group.full-width { grid-column: span 3; }
+
+.form-group label { font-size: 14px; font-weight: 600; margin-bottom: 5px; color: #555; }
+.form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+.form-group input:focus { border-color: #0d6efd; outline: none; }
+
+.btn-container { text-align: center; margin-top: 20px; }
+.btn {
+    padding: 12px 40px; background-color: #0d6efd; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;
+}
+.btn:hover { background-color: #0b5ed7; }
+
+/* --- লাইভ ডাটা ডিসপ্লে --- */
+.live-data-display {
+    width: 100%;
+    max-width: 950px;
+    background: #e9ecef;
+    padding: 15px 25px;
+    border-radius: 8px;
+    border-left: 5px solid #0d6efd;
+    box-sizing: border-box;
+    font-size: 15px;
+    color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+}
+.live-data-display span { font-weight: bold; color: #0d6efd; }
+
+/* --- সার্টিফিকেট সেকশন (A4 সাইজ) --- */
+.certificate-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.certificate-wrapper {
+    width: 794px; /* A4 Width */
+    height: 1123px; /* A4 Height */
+    background-color: #fff;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    padding: 40px 50px;
+    box-sizing: border-box;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* ওয়াটারমার্ক */
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 550px;
+    height: 550px;
+    opacity: 0.10; 
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* হেডার সেকশন */
+.header { text-align: center; position: relative; z-index: 1; margin-bottom: 20px; }
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+
+.qr-code { width: 100px; height: 100px; object-fit: contain; }
+.barcode { width: 200px; height: 50px; object-fit: contain; margin-top: 10px; }
+.govt-logo { height: 80px; object-fit: contain; }
+
+.header h1 { font-size: 22px; margin: 5px 0; font-family: 'Roboto', sans-serif; font-weight: 500; }
+.header p { font-size: 16px; margin: 0; color: #444; }
+.header .sub-address { font-size: 16px; margin-top: 5px; line-height: 1.4; }
+
+.rule-text { text-align: center; font-size: 14px; margin: 10px 0 5px 0; color: #555; }
+.cert-title { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 25px; }
+
+/* ডাটা গ্রিড সেকশন */
+.data-container { position: relative; z-index: 1; font-size: 16px; }
+
+.top-data-row { display: flex; justify-content: space-between; margin-bottom: 25px; }
+.top-data-row div { width: 33%; }
+.top-data-row .label { font-size: 14px; color: #333; margin-bottom: 3px; }
+.top-data-row .value { font-weight: 600; font-size: 16px; }
+
+.main-data-row { display: flex; justify-content: space-between; margin-bottom: 15px; align-items: flex-start; }
+.left-col { width: 50%; }
+.right-col { width: 50%; }
+
+.data-item { display: flex; margin-bottom: 12px; line-height: 1.5; }
+.data-item .bn-label { width: 110px; font-weight: 600; }
+.data-item .en-label { width: 120px; font-weight: 600; }
+.data-item .separator { width: 15px; }
+.data-item .value { flex: 1; font-weight: 500; }
+
+/* নিচের সিল ও সাইন এরিয়া */
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    bottom: 60px;
+    width: 85%;
+    left: 7.5%;
+    z-index: 1;
+}
+.sig-box { text-align: center; width: 220px; }
+.sig-line { border-top: 1px solid #000; padding-top: 5px; margin-top: 5px; font-size: 14px; }
+.sig-details { font-size: 13px; font-weight: 600; color: #0d6efd; line-height: 1.4; margin-top: 5px; }
+
+.footer-text { position: absolute; bottom: 20px; left: 0; width: 100%; text-align: center; font-size: 11px; color: #666; z-index: 1; }
+
+/* রেসপন্সিভ ডিজাইন */
+@media (max-width: 950px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-group.full-width { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full-width { grid-column: span 1; }
+    .certificate-container { transform: scale(0.45); transform-origin: top left; margin-bottom: -600px; }
+}
