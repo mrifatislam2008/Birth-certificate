@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birth Certificate Generator</title>
+    
+    <!-- গুগল ফন্ট -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- HTML2Canvas লাইব্রেরি -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- আলাদা CSS ফাইল লিংক -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ১. ফর্ম সেকশন -->
+    <div class="form-container">
+        <h2>তথ্য দিন (Data Input)</h2>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ইউনিয়ন পরিষদ / অফিসের নাম</label>
+                <input type="text" id="officeName" placeholder="Khamarpara Union Parishad" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>উপজেলা, জেলা</label>
+                <input type="text" id="upazilaDistrict" placeholder="Khansama, Dinajpur" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>নিবন্ধন নম্বর (Reg. Number)</label>
+                <input type="text" id="regNumber" placeholder="20082716094107258" oninput="updateCertificate()">
+            </div>
+
+            <div class="form-group">
+                <label>রেজিস্ট্রেশনের তারিখ</label>
+                <input type="text" id="regDate" placeholder="8/11/2018" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>ইস্যুর তারিখ</label>
+                <input type="text" id="issueDate" placeholder="8/11/2018" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>লিঙ্গ (Sex)</label>
+                <input type="text" id="sex" placeholder="Male" oninput="updateCertificate()">
+            </div>
+
+            <div class="form-group">
+                <label>জন্ম তারিখ (Date of Birth)</label>
+                <input type="text" id="dob" placeholder="13/07/2008" oninput="updateCertificate()">
+            </div>
+            <div class="form-group full-width">
+                <label>কথায় (In Word)</label>
+                <input type="text" id="dobWord" placeholder="Thirteenth of July Two Thousand Eight" oninput="updateCertificate()">
+            </div>
+
+            <div class="form-group">
+                <label>নাম (বাংলা)</label>
+                <input type="text" id="nameBn" placeholder="মোঃ রিফাত ইসলাম" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>Name (English)</label>
+                <input type="text" id="nameEn" placeholder="Md Rifat Islam" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>জন্মস্থান (Place of Birth)</label>
+                <input type="text" id="birthPlace" placeholder="দিনাজপুর, বাংলাদেশ" oninput="updateCertificate()">
+            </div>
+
+            <div class="form-group">
+                <label>মাতা (বাংলা)</label>
+                <input type="text" id="motherBn" placeholder="মোছাঃ খাদিজা বেগম" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>Mother (English)</label>
+                <input type="text" id="motherEn" placeholder="Mst Khadija Khatun" oninput="updateCertificate()">
+            </div>
+            <div class="form-group">
+                <label>পিতা (বাংলা)</label>
+                <input type="text" id="fatherBn" placeholder="মোঃ সমসেদ আলী" oninput="updateCertificate()">
+            </div>
+
+            <div class="form-group">
+                <label>Father (English)</label>
+                <input type="text" id="fatherEn" placeholder="Md Samsed Ali" oninput="updateCertificate()">
+            </div>
+            <div class="form-group full-width">
+                <label>স্থায়ী ঠিকানা (Permanent Address)</label>
+                <input type="text" id="address" placeholder="গ্রাম: দুহশুহা, ডাকঘর: কায়েমপুর..." oninput="updateCertificate()">
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn" onclick="downloadCertificate()">ডাউনলোড করুন (Download A4)</button>
+        </div>
+    </div>
+
+    <!-- ২. লাইভ ডাটা ডিসপ্লে -->
+    <div class="live-data-display">
+        <div>নাম: <span id="live-name">N/A</span></div>
+        <div>পিতা: <span id="live-father">N/A</span></div>
+        <div>মাতা: <span id="live-mother">N/A</span></div>
+        <div>নিবন্ধন নং: <span id="live-reg">N/A</span></div>
+    </div>
+
+    <!-- ৩. সার্টিফিকেট প্রিভিউ (A4 সাইজ) -->
+    <div class="certificate-container">
+        <div class="certificate-wrapper" id="certificate">
+            
+            <!-- ওয়াটারমার্ক (লোগো ২) -->
+            <img src="logo2.png" class="watermark" alt="Watermark">
+
+            <!-- হেডার -->
+            <div class="header">
+                <div class="header-top">
+                    <!-- কিউআর কোড -->
+                    <img id="qrCodeImg" class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://bdris.gov.bd/certificate/verify?key=9SvOgDmh7hnrHRz3WYNijlJL6qVgKekrASDMnOyx4/mqPixYGFoLFv1fpHhw1vf8" alt="QR">
+                    
+                    <!-- সরকারি লোগো (লোগো ১) -->
+                    <img src="logo1.png" class="govt-logo" alt="Gov Logo">
+                    
+                    <!-- বারকোড -->
+                    <img id="barcodeImg" class="barcode" src="https://barcode.tec-it.com/barcode.ashx?data=20082716094107258&code=Code128&translate-esc=on" alt="Barcode">
+                </div>
+                
+                <h1>Government of the People's Republic of Bangladesh</h1>
+                <p>Office of the Registrar, Birth and Death Registration</p>
+                <div class="sub-address">
+                    <span id="disp-officeName">Khamarpara Union Parishad</span><br>
+                    <span id="disp-upazilaDistrict">Khansama, Dinajpur</span>
+                </div>
+            </div>
+
+            <div class="rule-text">(Rule 9, 10)</div>
+            <div class="cert-title">জন্ম নিবন্ধন সনদ / Birth Registration Certificate</div>
+
+            <!-- ডাটা সেকশন -->
+            <div class="data-container">
+                
+                <div class="top-data-row">
+                    <div>
+                        <div class="label">Date of Registration</div>
+                        <div class="value" id="disp-regDate">8/11/2018</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="label">Birth Registration Number</div>
+                        <div class="value" id="disp-regNumber">20082716094107258</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="label">Date of Issuance</div>
+                        <div class="value" id="disp-issueDate">8/11/2018</div>
+                    </div>
+                </div>
+
+                <div class="main-data-row">
+                    <div class="left-col">
+                        <div class="data-item">
+                            <div class="bn-label">জন্ম তারিখ</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-dob">13/07/2008</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">কথায়</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-dobWord" style="font-size: 14px;">Thirteenth...</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">নাম</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-nameBn">মোঃ রিফাত ইসলাম</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">মাতা</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-motherBn">মোছাঃ খাদিজা বেগম</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">মাতার জাতীয়তা</div>
+                            <div class="separator">:</div>
+                            <div class="value">বাংলাদেশী</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">পিতা</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-fatherBn">মোঃ সমসেদ আলী</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">পিতার জাতীয়তা</div>
+                            <div class="separator">:</div>
+                            <div class="value">বাংলাদেশী</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">জন্মস্থান</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-birthPlace">দিনাজপুর, বাংলাদেশ</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="bn-label">স্থায়ী ঠিকানা</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-address" style="line-height: 1.2;">গ্রাম: দুহশুহা...</div>
+                        </div>
+                    </div>
+
+                    <div class="right-col">
+                        <div class="data-item">
+                            <div class="en-label">Sex</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-sex">Male</div>
+                        </div>
+                        <div class="data-item" style="margin-top: 39px;"></div>
+                        <div class="data-item">
+                            <div class="en-label">Name</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-nameEn">Md Rifat Islam</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="en-label">Mother</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-motherEn">Mst Khadija Khatun</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="en-label">Nationality</div>
+                            <div class="separator">:</div>
+                            <div class="value">Bangladeshi</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="en-label">Father</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-fatherEn">Md Samsed Ali</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="en-label">Nationality</div>
+                            <div class="separator">:</div>
+                            <div class="value">Bangladeshi</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="en-label">Place of Birth</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-birthPlaceEn">Dinajpur, Bangladesh</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="en-label">Permanent Address</div>
+                            <div class="separator">:</div>
+                            <div class="value" id="disp-addressEn" style="line-height: 1.2;">Village: Duhashuha...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- সিগনেচার সেকশন -->
+            <div class="signature-section">
+                <div class="sig-box">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Signature_of_John_Hancock.svg/200px-Signature_of_John_Hancock.svg.png" style="height: 40px; opacity: 0.7;" alt="">
+                    <div class="sig-line">Seal & Signature<br>Assistant to Registrar<br>(Preparation, Verification)</div>
+                    <div class="sig-details">
+                        মোঃ সোহেল রানা<br>
+                        হিসাব সহকারী<br>
+                        কম্পিউটার অপারেটর
+                    </div>
+                </div>
+                
+                <div class="sig-box">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Signature_of_John_Hancock.svg/200px-Signature_of_John_Hancock.svg.png" style="height: 40px; opacity: 0.7;" alt="">
+                    <div class="sig-line">Seal & Signature<br>Registrar</div>
+                    <div class="sig-details">
+                        মোঃ আবুবকর সিদ্দিক মৌতী<br>
+                        চেয়ারম্যান<br>
+                        খামারপাড়া ইউনিয়ন পরিষদ<br>
+                        খানসামা, দিনাজপুর।
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-text">
+                This certificate is generated from bdris.gov.bd, and to verify this certificate, please scan the above QR Code & Bar Code
+            </div>
+
+        </div>
+    </div>
+
+    <!-- আলাদা JS ফাইল লিংক -->
+    <script src="script.js"></script>
+</body>
+</html>
