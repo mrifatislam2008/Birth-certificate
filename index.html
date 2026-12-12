@@ -5,13 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Birth Certificate Generator</title>
     
-    <!-- গুগল ফন্ট -->
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- HTML2Canvas লাইব্রেরি -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    
-    <!-- আলাদা CSS ফাইল লিংক -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -56,6 +51,7 @@
                 <input type="text" id="dobWord" placeholder="Thirteenth of July Two Thousand Eight" oninput="updateCertificate()">
             </div>
 
+            <!-- বাংলা ও ইংরেজি আলাদা করার জন্য ইনপুট ফিল্ড -->
             <div class="form-group">
                 <label>নাম (বাংলা)</label>
                 <input type="text" id="nameBn" placeholder="মোঃ রিফাত ইসলাম" oninput="updateCertificate()">
@@ -65,7 +61,7 @@
                 <input type="text" id="nameEn" placeholder="Md Rifat Islam" oninput="updateCertificate()">
             </div>
             <div class="form-group">
-                <label>জন্মস্থান (Place of Birth)</label>
+                <label>জন্মস্থান (বাংলা)</label>
                 <input type="text" id="birthPlace" placeholder="দিনাজপুর, বাংলাদেশ" oninput="updateCertificate()">
             </div>
 
@@ -78,16 +74,25 @@
                 <input type="text" id="motherEn" placeholder="Mst Khadija Khatun" oninput="updateCertificate()">
             </div>
             <div class="form-group">
+                <label>জন্মস্থান (English)</label>
+                <input type="text" id="birthPlaceEn" placeholder="Dinajpur, Bangladesh" oninput="updateCertificate()">
+            </div>
+
+            <div class="form-group">
                 <label>পিতা (বাংলা)</label>
                 <input type="text" id="fatherBn" placeholder="মোঃ সমসেদ আলী" oninput="updateCertificate()">
             </div>
-
             <div class="form-group">
                 <label>Father (English)</label>
                 <input type="text" id="fatherEn" placeholder="Md Samsed Ali" oninput="updateCertificate()">
             </div>
+            <div class="form-group">
+                <label>ঠিকানা (English)</label>
+                <input type="text" id="addressEn" placeholder="Village: Duhashuha, Khansama, Dinajpur" oninput="updateCertificate()">
+            </div>
+
             <div class="form-group full-width">
-                <label>স্থায়ী ঠিকানা (Permanent Address)</label>
+                <label>স্থায়ী ঠিকানা (বাংলা)</label>
                 <input type="text" id="address" placeholder="গ্রাম: দুহশুহা, ডাকঘর: কায়েমপুর..." oninput="updateCertificate()">
             </div>
         </div>
@@ -109,19 +114,16 @@
     <div class="certificate-container">
         <div class="certificate-wrapper" id="certificate">
             
-            <!-- ওয়াটারমার্ক (লোগো ২) -->
+            <!-- ওয়াটারমার্ক -->
             <img src="logo2.png" class="watermark" alt="Watermark">
 
             <!-- হেডার -->
             <div class="header">
                 <div class="header-top">
-                    <!-- কিউআর কোড -->
                     <img id="qrCodeImg" class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://bdris.gov.bd/certificate/verify?key=9SvOgDmh7hnrHRz3WYNijlJL6qVgKekrASDMnOyx4/mqPixYGFoLFv1fpHhw1vf8" alt="QR">
                     
-                    <!-- সরকারি লোগো (লোগো ১) -->
                     <img src="logo1.png" class="govt-logo" alt="Gov Logo">
                     
-                    <!-- বারকোড -->
                     <img id="barcodeImg" class="barcode" src="https://barcode.tec-it.com/barcode.ashx?data=20082716094107258&code=Code128&translate-esc=on" alt="Barcode">
                 </div>
                 
@@ -154,7 +156,10 @@
                     </div>
                 </div>
 
+                <!-- এখানে বাম পাশে বাংলা এবং ডান পাশে ইংরেজি বসবে -->
                 <div class="main-data-row">
+                    
+                    <!-- বাম কলাম (বাংলা) -->
                     <div class="left-col">
                         <div class="data-item">
                             <div class="bn-label">জন্ম তারিখ</div>
@@ -164,7 +169,7 @@
                         <div class="data-item">
                             <div class="bn-label">কথায়</div>
                             <div class="separator">:</div>
-                            <div class="value" id="disp-dobWord" style="font-size: 14px;">Thirteenth...</div>
+                            <div class="value" id="disp-dobWord" style="font-size: 13px;">Thirteenth of July...</div>
                         </div>
                         <div class="data-item">
                             <div class="bn-label">নাম</div>
@@ -199,17 +204,19 @@
                         <div class="data-item">
                             <div class="bn-label">স্থায়ী ঠিকানা</div>
                             <div class="separator">:</div>
-                            <div class="value" id="disp-address" style="line-height: 1.2;">গ্রাম: দুহশুহা...</div>
+                            <div class="value" id="disp-address" style="line-height: 1.3;">গ্রাম: দুহশুহা...</div>
                         </div>
                     </div>
 
+                    <!-- ডান কলাম (ইংরেজি) -->
                     <div class="right-col">
                         <div class="data-item">
                             <div class="en-label">Sex</div>
                             <div class="separator">:</div>
                             <div class="value" id="disp-sex">Male</div>
                         </div>
-                        <div class="data-item" style="margin-top: 39px;"></div>
+                        <!-- স্পেসিং ঠিক রাখার জন্য ফাকা ডিভ -->
+                        <div class="data-item" style="height: 30px;"></div> 
                         <div class="data-item">
                             <div class="en-label">Name</div>
                             <div class="separator">:</div>
@@ -243,7 +250,7 @@
                         <div class="data-item">
                             <div class="en-label">Permanent Address</div>
                             <div class="separator">:</div>
-                            <div class="value" id="disp-addressEn" style="line-height: 1.2;">Village: Duhashuha...</div>
+                            <div class="value" id="disp-addressEn" style="line-height: 1.3;">Village: Duhashuha...</div>
                         </div>
                     </div>
                 </div>
@@ -252,7 +259,6 @@
             <!-- সিগনেচার সেকশন -->
             <div class="signature-section">
                 <div class="sig-box">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Signature_of_John_Hancock.svg/200px-Signature_of_John_Hancock.svg.png" style="height: 40px; opacity: 0.7;" alt="">
                     <div class="sig-line">Seal & Signature<br>Assistant to Registrar<br>(Preparation, Verification)</div>
                     <div class="sig-details">
                         মোঃ সোহেল রানা<br>
@@ -262,7 +268,6 @@
                 </div>
                 
                 <div class="sig-box">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Signature_of_John_Hancock.svg/200px-Signature_of_John_Hancock.svg.png" style="height: 40px; opacity: 0.7;" alt="">
                     <div class="sig-line">Seal & Signature<br>Registrar</div>
                     <div class="sig-details">
                         মোঃ আবুবকর সিদ্দিক মৌতী<br>
@@ -280,7 +285,6 @@
         </div>
     </div>
 
-    <!-- আলাদা JS ফাইল লিংক -->
     <script src="script.js"></script>
 </body>
 </html>
